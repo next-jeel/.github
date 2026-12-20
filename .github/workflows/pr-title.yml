@@ -16,9 +16,18 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert|content)(\([a-z0-9-]+\))?!?: [^[:space:]].*'
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert|content)(\([A-Za-z0-9._/-]+\))?!?: ([^[:space:]].*)$'
           if [[ ! "$PR_TITLE" =~ $pattern ]]; then
             echo "::error::PR title must follow Conventional Commits (e.g. 'docs: update security policy'). Got: $PR_TITLE"
+            exit 1
+          fi
+          subject="${BASH_REMATCH[3]}"
+          if (( ${#subject} > 72 )); then
+            echo "::error::PR title subject must be 72 characters or fewer (got ${#subject})."
+            exit 1
+          fi
+          if [[ "$subject" =~ \.[[:space:]]*$ ]]; then
+            echo "::error::PR title subject must not end with a trailing period."
             exit 1
           fi
           echo "PR title is valid."
