@@ -1,5 +1,7 @@
 # Security Policy
 
+These organization-wide defaults apply across NEXT JEEL repositories unless a repository defines its own `SECURITY.md`, which takes precedence.
+
 ## English
 
 ### Reporting a Vulnerability
@@ -37,6 +39,11 @@ If you do not receive an acknowledgement within 48 hours, reply to your original
 
 Security fixes are applied to the default branch (`main`) and currently deployed production releases.
 
+### Handling Secrets
+
+- Secrets live only in managed secret stores (Cloudflare Worker secrets, GitHub Actions environment/repository secrets, or cloud secret managers), never in Git.
+- If a secret is committed or exposed, rotate and revoke it immediately; removing or rewriting commits is not sufficient.
+
 ### Out of Scope
 
 - Denial-of-service (DoS/DDoS) or volumetric stress testing;
@@ -46,6 +53,8 @@ Security fixes are applied to the default branch (`main`) and currently deployed
 ---
 
 ## العربية
+
+تسري هذه السياسة الافتراضية على مستوى مستودعات مؤسسة NEXT JEEL ما لم يحدد المستودع ملف `SECURITY.md` خاصاً به، وفي تلك الحالة تُقدَّم سياسة المستودع.
 
 ### الإبلاغ عن ثغرة أمنية
 
@@ -61,7 +70,7 @@ Security fixes are applied to the default branch (`main`) and currently deployed
 - المستودع أو الخدمة أو الرابط أو سير العمل المتأثر؛
 - خطوات واضحة لإعادة الإنتاج أو إثبات مفهوم مبسّط؛
 - الأثر الأمني المتوقع؛
-- أي مقترح للإصلاح إن وجد.
+- أي مقترح للإصلاح إن وُجد.
 
 ### ما يجب تجنّبه
 
@@ -81,6 +90,11 @@ Security fixes are applied to the default branch (`main`) and currently deployed
 ### الإصدارات المدعومة
 
 تُطبَّق الإصلاحات الأمنية على الفرع الافتراضي (`main`) والإصدارات المنشورة حالياً في بيئة الإنتاج.
+
+### التعامل مع الأسرار
+
+- تُحفظ الأسرار فقط في مخازن الأسرار المدارة (أسرار Cloudflare أو أسرار GitHub Actions أو مديري الأسرار السحابيين)، ولا تُودع أبداً في Git.
+- عند انكشاف أي سر أو إيداعه بالخطأ، يجب تدويره وإلغاؤه فوراً؛ فحذف الإيداع أو تعديل السجل وحده لا يكفي.
 
 ### خارج النطاق
 
