@@ -7,10 +7,16 @@ on:
 permissions:
   pull-requests: read
 
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   check-title:
     name: Check the PR title
+    if: github.event.pull_request.state == 'open'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Validate Conventional Commit PR title
         env:
@@ -18,7 +24,10 @@ jobs:
         run: |
           pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert|content)(\([A-Za-z0-9._/-]+\))?!?: ([^[:space:]].*)$'
           if [[ ! "$PR_TITLE" =~ $pattern ]]; then
-            echo "::error::PR title must follow Conventional Commits (e.g. 'docs: update security policy'). Got: $PR_TITLE"
+            escaped="${PR_TITLE//%/%25}"
+            escaped="${escaped//$'\r'/%0D}"
+            escaped="${escaped//$'\n'/%0A}"
+            echo "::error::PR title must follow Conventional Commits (e.g. 'docs: update security policy'). Got: $escaped"
             exit 1
           fi
           subject="${BASH_REMATCH[3]}"
